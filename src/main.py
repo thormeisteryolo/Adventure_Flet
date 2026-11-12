@@ -5,6 +5,13 @@ import itemData as iData
 playerData = {"name": None, "armor": None, "weapon": None, "health": 100, "currentloc": "village", "gold": 100, "class": None}
 
 
+classes = [x for x in iData.classData]
+weapons = [x for x in iData.weaponData]
+armor = [x for x in iData.armorData]
+forestMonsters = [x for x in mData.forestMonsterData]
+caveMonsters = []
+
+
 @ft.control
 class itemCoicebox(ft.Container):
     width: int = 300
@@ -15,6 +22,18 @@ class itemCoicebox(ft.Container):
 @ft.control
 class charCreateTitle(ft.Row):
     alignment: ft.MainAxisAlignment = ft.MainAxisAlignment.CENTER
+
+@ft.control
+class classButtons(ft.Column):
+
+    def init(self):
+        self.controls = [
+            self.classGen()
+         ]
+
+    def classGen(self):
+        for i in range(3):
+         self.controls.append(ft.Button(content=f"{classes[i]}"))
 
 
 def main(page: ft.Page):
@@ -30,7 +49,6 @@ def main(page: ft.Page):
         playerData["name"] = charName.value
         # playerName.value = playerData["name"]
         charCreate.visible = False
-
     page.add(
         ft.SafeArea(
             expand=True,
@@ -98,7 +116,7 @@ def main(page: ft.Page):
                                                                 content=charCreateTitle(
                                                                     controls=[
                                                                         ft.Text(
-                                                                            "Title",
+                                                                            "Classes",
                                                                             size=20,
                                                                         ),
                                                                     ],
@@ -109,21 +127,7 @@ def main(page: ft.Page):
                                                                 thickness=4,
                                                                 color="#6d638f",
                                                             ),
-                                                            ft.Column(
-                                                                expand=True,
-                                                                alignment=ft.MainAxisAlignment.SPACE_EVENLY,
-                                                                controls=[
-                                                                    ft.Button(
-                                                                        content="wip"
-                                                                    ),
-                                                                    ft.Button(
-                                                                        content="wip"
-                                                                    ),
-                                                                    ft.Button(
-                                                                        content="wip"
-                                                                    ),
-                                                                ],
-                                                            ),
+                                                            classButtons(expand=True, alignment=ft.MainAxisAlignment.SPACE_EVENLY,),
                                                         ],
                                                     ),
                                                 ),

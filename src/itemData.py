@@ -1,14 +1,21 @@
 weaponData = {
     "mace": {
-        "damage": 20,
+        "damage": 25,
         "type": "blunt",
         "speed": "medium",
         "crit": 0.3,
         "hands": 1
     },
+    "warhammer": {
+        "damage": 40,
+        "type": "blunt",
+        "speed": "slow",
+        "crit": 0.2,
+        "hands": 2
+    },
     "sword": {
         "damage": 15,
-        "type": "pierce",
+        "type": "slash",
         "speed": "fast",
         "crit": 0.4,
         "hands": 1
@@ -18,6 +25,20 @@ weaponData = {
         "type": "slash",
         "speed": "slow",
         "crit": 0.2,
+        "hands": 2
+    },
+    "rapier": {
+        "damage": 10,
+        "type": "pierce",
+        "speed": "fast",
+        "crit": 0.5,
+        "hands": 1
+    },
+    "spear": {
+        "damage": 20,
+        "type": "pierce",
+        "speed": "medium",
+        "crit": 0.3,
         "hands": 2
     }
 }
@@ -36,4 +57,22 @@ armorData = {
         "speed": "slow"
     }
 
+}
+
+classData = {
+    "assasin": {
+        "health": 100,
+        "dodge": 0.6,
+        "resistance": 1
+    },
+    "adventurer": {
+        "health": 150,
+        "dodge": 0.3,
+        "resistance": 0.8
+    },
+    "bulwark": {
+        "health": 200,
+        "dodge": 0.1,
+        "resistance": 0.5
+    }
 }
