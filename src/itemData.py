@@ -76,3 +76,21 @@ classData = {
         "resistance": 0.5
     }
 }
+
+consumableData = {
+    "smallH": {
+        "type": "heal",
+        "amount": 25,
+        "price": 10,
+    },
+    "mediumH": {
+        "type": "heal",
+        "amount": 50,
+        "price": 20,
+    },
+    "bigH": {
+        "type": "heal",
+        "amount": 75,
+        "price": 30,
+    }
+}

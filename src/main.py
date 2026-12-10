@@ -12,6 +12,7 @@ playerData = {
     "name": None,
     "armor": None,
     "weapon": None,
+    "maxhealth": 100,
     "health": 100,
     "currentloc": "village",
     "gold": 100,
@@ -59,7 +60,12 @@ def main(page: ft.Page):
 
             if is_selecting:
                 selected_button.bgcolor = selected_button_color
-                playerData[player_data_key] = selected_button.content
+                if " Armor" in selected_button.content:
+                    playerData[player_data_key] = selected_button.content.replace(
+                        " Armor", ""
+                    ).lower()
+                else:
+                    playerData[player_data_key] = selected_button.content.lower()
             else:
                 playerData[player_data_key] = None
 
@@ -75,7 +81,7 @@ def main(page: ft.Page):
                 controls=[
                     ft.Button(
                         bgcolor="#c79904",
-                        content=classes[x],
+                        content=classes[x].title(),
                         data="0",
                         on_click=char_ButtonClicked,
                     )
@@ -94,7 +100,7 @@ def main(page: ft.Page):
                 controls=[
                     ft.Button(
                         bgcolor="#8c0422",
-                        content=weapons[x],
+                        content=weapons[x].title(),
                         data="0",
                         on_click=char_ButtonClicked,
                     )
@@ -113,7 +119,7 @@ def main(page: ft.Page):
                 controls=[
                     ft.Button(
                         bgcolor="#012f78",
-                        content=armor[x],
+                        content=armor[x].title() + " Armor",
                         data="0",
                         on_click=char_ButtonClicked,
                     )
@@ -131,20 +137,35 @@ def main(page: ft.Page):
         ]
     )
 
-    playerInv = ft.ListView(
-        spacing=10,
+    playerInvList = ft.ListView(
+        spacing=10, controls=[ft.Button(content=x) for x in playerInventory]
+    )
+
+    playerInv = ft.Column(
+        visible=False,
+        alignment=ft.MainAxisAlignment.START,
+        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        width=200,
         controls=[
-            ft.Button(content=x)
-            for x in playerInventory
-        ]
+            ft.Text(value="Inventory", size=24),
+            ft.Text(
+                value="HP: "
+                + str(playerData["maxhealth"]) + "/" + str(playerData["health"]),
+                size=20, color="#E10000"
+            ),
+            ft.Text(value="Gold: " + str(playerData["gold"]), color="#FFF700", size=20),
+            ft.Divider(),
+            playerInvList,
+        ],
     )
 
     def InvUpdate():
-        for x in range(len(playerInv)):
-            playerInv.controls.remove[x]
+        y = 0
+        for ft.Button in playerInvList.controls:
+            playerInvList.controls.remove[y]
+            y += 1
         for x in range(len(playerInventory)):
-            pass
-
+            playerInvList.controls.append(ft.Button(content=playerInventory[x]))
 
     def startGame_buttonClicked(e: ft.Event[ft.Button]):
         mainmenu.visible = False
@@ -160,9 +181,13 @@ def main(page: ft.Page):
             pass
         else:
             playerData["name"] = charName.value
+            playerData["maxhealth"] = iData.classData[playerData["class"]]["health"]
+            playerData["health"] = playerData["maxhealth"]
             charCreate.visible = False
-            playerInventory.append(playerData["armor"])
-            playerInventory.append(playerData["weapon"])
+            playerInventory.append(playerData["armor"].title() + " Armor")
+            playerInventory.append(playerData["weapon"].title())
+            InvUpdate()
+            playerInv.visible = True
             village.village.visible = True
 
     page.add(
@@ -172,7 +197,10 @@ def main(page: ft.Page):
                 bgcolor="#121212",
                 content=ft.Row(
                     controls=[
-                        playerInv,
+                        ft.Container(
+                            border=ft.Border.only(right=ft.BorderSide(4, "#E3E3E3")),
+                            content=playerInv,
+                        ),
                         ft.Column(
                             expand=True,
                             alignment=ft.MainAxisAlignment.START,
